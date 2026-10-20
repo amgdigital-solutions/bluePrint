@@ -130,8 +130,7 @@ export async function POST(request: Request) {
     }
     const deliveryFee = deliveryChoice === "delivery" && (!isMember || alternateDeliveryAddress) ? 15 : 0;
     const totalSets = normalizedFiles.reduce((sum: number, file: { sets: number }) => sum + file.sets, 0);
-    const bindingSets = bindingRequested && totalSets > 1 ? totalSets : 0;
-    const bindingFee = Number((bindingSets * 1.99).toFixed(2));
+    const bindingFee = bindingRequested && totalSets > 1 ? 1.99 : 0;
     const preTaxTotal = Number((cartSubtotal + deliveryFee + bindingFee).toFixed(2));
     const taxAmount = Number((preTaxTotal * (taxRate / 100)).toFixed(2));
     const deliveryType = deliveryChoice === "delivery" ? "delivery" : "pickup";
