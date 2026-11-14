@@ -82,7 +82,7 @@ export async function POST(request: Request) {
     const localStatus = squareStatus === "active" ? "active" : squareStatus === "paused" ? "paused" : squareStatus === "canceled" || squareStatus === "deactivated" ? "cancelled" : "pending";
     await sql`INSERT INTO subscriptions (user_id, square_subscription_id, status, tier, current_period_start, current_period_end) VALUES (${profile.id}, ${subscription.id}, ${localStatus}, ${plan.tier}, ${subscription.start_date || null}, ${subscription.charged_through_date || null}) ON CONFLICT (square_subscription_id) DO UPDATE SET status = ${localStatus}, tier = ${plan.tier}, updated_at = now()`;
     await sql`UPDATE profiles SET is_member = ${localStatus === "active"}, membership_tier = ${plan.tier}, membership_expires_at = ${subscription.charged_through_date || null} WHERE id = ${profile.id}`;
-    return NextResponse.json({ subscription: { id: subscription.id, tier: plan.tier, status: subscription.status }, message: "Membership started. Your card was saved securely, and the first charge will occur after the complimentary month." }, { status: 201 });
+    return NextResponse.json({ subscription: { id: subscription.id, tier: plan.tier, status: subscription.status }, message: "Membership started. Square will charge your saved card today according to the selected plan." }, { status: 201 });
   } catch (error) {
     console.error("Membership subscription failed", error);
     return NextResponse.json({ error: "Unable to start membership right now." }, { status: 500 });

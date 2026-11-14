@@ -10,9 +10,9 @@ type SquareCard = { attach: (selector: string) => Promise<void>; tokenize: (opti
 type SquarePayments = { card: () => Promise<SquareCard> };
 
 const plans = [
-  { name: "1 Month Blueprints Club Subscription", tier: "monthly", price: 39, period: "month", detail: "First month free · then 6 paid monthly periods", popular: false },
-  { name: "6 Months Blueprints Club Subscription", tier: "6month", price: 37.50, period: "month", detail: "$225 total · billed every 6 months", popular: true },
-  { name: "12 Months Blueprints Club Subscription", tier: "yearly", price: 36.25, period: "month", detail: "$435 total · billed annually", popular: false },
+  { name: "1 Month Blueprints Club Subscription", tier: "monthly", price: 39, period: "month", detail: "$39 billed today · renews monthly", popular: false },
+  { name: "6 Months Blueprints Club Subscription", tier: "6month", price: 37.50, period: "month", detail: "$225 billed today · renews every 6 months", popular: true },
+  { name: "12 Months Blueprints Club Subscription", tier: "yearly", price: 36.25, period: "month", detail: "$435 billed today · renews annually", popular: false },
 ];
 
 const benefits = [
@@ -144,7 +144,7 @@ export default function MembershipPage() {
           )}
 
           {/* Pricing Cards */}
-          {profileEmail && <section className="max-w-3xl mx-auto mb-10 rounded-3xl bg-white border border-gray-200 p-7 sm:p-9 shadow-sm"><div className="flex items-start gap-4"><div className="w-11 h-11 rounded-xl bg-blueprint-100 flex items-center justify-center flex-shrink-0"><Shield className="w-5 h-5 text-blueprint-700" /></div><div className="flex-1"><h2 className="font-display text-2xl font-bold text-gray-900">Secure payment method</h2><p className="text-sm text-gray-500 mt-1">Enter your card once. Square stores it securely and charges it only after the complimentary first month.</p><div id="membership-card-container" className="mt-5 min-h-28 rounded-xl border border-gray-200 p-3" />{cardError && <p role="alert" className="mt-3 text-sm text-red-700">{cardError}</p>}<p className="text-xs text-gray-500 mt-3">No membership charge is taken today. Your card is saved for the subscription billing schedule.</p></div></div></section>}
+          {profileEmail && <section className="max-w-3xl mx-auto mb-10 rounded-3xl bg-white border border-gray-200 p-7 sm:p-9 shadow-sm"><div className="flex items-start gap-4"><div className="w-11 h-11 rounded-xl bg-blueprint-100 flex items-center justify-center flex-shrink-0"><Shield className="w-5 h-5 text-blueprint-700" /></div><div className="flex-1"><h2 className="font-display text-2xl font-bold text-gray-900">Secure payment method</h2><p className="text-sm text-gray-500 mt-1">Enter your card once. Square stores it securely for today&apos;s membership payment and future renewals.</p><div id="membership-card-container" className="mt-5 min-h-28 rounded-xl border border-gray-200 p-3" />{cardError && <p role="alert" className="mt-3 text-sm text-red-700">{cardError}</p>}<p className="text-xs text-gray-500 mt-3">Your selected plan is charged when the membership starts today, then renews on its stated billing schedule.</p></div></div></section>}
 
           <div className="grid md:grid-cols-3 gap-8 mb-20 max-w-5xl mx-auto">
             {plans.map((plan, idx) => (
@@ -203,8 +203,8 @@ export default function MembershipPage() {
           <section id="cancellation-policy" className="max-w-3xl mx-auto mb-20 rounded-3xl bg-blueprint-50 border border-blueprint-100 p-7 sm:p-9">
             <h2 className="font-display text-2xl font-bold text-gray-900">Membership and cancellation terms</h2>
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-gray-700">
-              <p>The monthly membership includes one complimentary month. After the introductory month, the monthly plan continues for six paid monthly periods at the selected monthly rate.</p>
-              <p>You may cancel at any time during the complimentary period at no charge. After the complimentary period, cancellation requires one month&apos;s notice for monthly, six-month, and annual memberships. Cancellation does not create a new charge during the notice period beyond the billing terms already agreed for the active plan.</p>
+              <p>Membership begins when you select a plan and complete the secure Square payment setup. The monthly plan is $39 billed today and monthly thereafter; the six-month plan is $225 billed today and every six months; the annual plan is $435 billed today and annually.</p>
+              <p>Cancellation requires one month&apos;s notice for monthly, six-month, and annual memberships. Cancellation does not create a new charge during the notice period beyond the billing terms already agreed for the active plan.</p>
               <p>Membership benefits remain available while the subscription is active. Square handles subscription billing and sends payment receipts or payment notices to the account email.</p>
             </div>
           </section>
