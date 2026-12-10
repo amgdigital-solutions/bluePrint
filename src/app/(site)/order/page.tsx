@@ -13,8 +13,12 @@ type PrintType = keyof typeof prices;
 type UploadItem = { id: string; file: File; pageCount: number; sets: number; printType: PrintType };
 
 async function analyzePdf(file: File) {
-  const text = new TextDecoder("latin1").decode(new Uint8Array(await file.arrayBuffer()));
-  return { pageCount: Math.max(1, text.match(/\/Type\s*\/Page\b/g)?.length || 1), printType: "bw" as PrintType };
+  try {
+    const { countPdfPages } = await import("@/lib/pdf-pages");
+    return { pageCount: await countPdfPages(await file.arrayBuffer()), printType: "bw" as PrintType };
+  } catch {
+    throw new Error(`We could not read the pages in "${file.name}". Please upload an unlocked, valid PDF or email info@blueprintsclub.com for help.`);
+  }
 }
 
 export default function OrderPage() {
